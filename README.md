@@ -1,9 +1,6 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square&logo=python&logoColor=white&labelColor=1e293b">
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square&logo=python">
-</picture>
-![Ruff](https://img.shields.io/badge/code%20style-ruff-000000?style=flat-square)
-![Basedpyright](https://img.shields.io/badge/type%20checked-basedpyright-2e7d32?style=flat-square)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square&logo=python)](https://python.org)
+[![Ruff](https://img.shields.io/badge/code%20style-ruff-000000?style=flat-square)](https://docs.astral.sh/ruff)
+[![Basedpyright](https://img.shields.io/badge/type%20checked-basedpyright-2e7d32?style=flat-square)](https://basedpyright.readthedocs.io)
 
 # PitchPredictor
 
