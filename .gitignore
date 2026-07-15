@@ -1,0 +1,88 @@
+# --- Secrets & credentials ---
+.env
+.env.*                    # .env.local, .env.prod, etc.
+.envrc                    # direnv — env var leak vector
+.netrc
+_netrc
+*.key
+*.pem
+*.cert
+*.p12
+*.pfx
+*_rsa
+*_dsa
+*_ecdsa
+*_ed25519
+age-key*
+*.age
+secrets/
+credentials/
+*.cred
+*.credential
+*.keychain
+
+# --- SSH & GPG ---
+.ssh/
+.gnupg/
+
+# --- Configuration overrides ---
+*.local                   # config.local, app.local, etc.
+
+# --- Data directory (databases, caches, player data) ---
+data/
+
+# --- Python bytecode & compiled ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+.venv*/
+
+# --- Build artifacts ---
+*.egg-info/
+dist/
+build/
+*.egg
+
+# --- IDE / editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Test & coverage ---
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+.coverage/
+htmlcov/
+coverage/
+*.xml
+coverage.xml
+
+# --- OS artifacts ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Agent / AI instructions (local dev only) ---
+AGENTS.md
+
+# --- Misc ---
+.python-version
+.mypy_cache/
+.ropeproject/
