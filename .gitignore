@@ -84,6 +84,11 @@ AGENTS.md
 .agents/
 .opencode/
 
+# --- Design docs (local dev only) ---
+uiux-design.md
+FEATURE.md
+FEATURES.md
+
 # --- Misc ---
 .python-version
 .mypy_cache/

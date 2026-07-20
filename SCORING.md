@@ -15,7 +15,7 @@
 
 Five sub-scores are computed and combined with normalized weights:
 
-| Sub-score | How it's computed | Default weight |
+| Sub-score | How it's computed | Code default |
 |---|---|---|
 | **Form** | Weighted avg of recent matches with exponential decay (recent matches weighted more), capped at 1.0 | 0.25 |
 | **Performance** | `0.4 × goals_per_game + 0.25 × assists_per_game + 0.35 × minutes_per_game`, capped at 1.0 | 0.20 |
@@ -64,7 +64,7 @@ The final action depends on `effective_score` (potentially trend-adjusted) and `
 
 ## Configuration
 
-All weights can be overridden in `.env`:
+All weights can be overridden in `.env`. Values below are the `.env.example` defaults (code defaults differ — see the table above):
 
 ```ini
 WEIGHT_RECENT_FORM=0.40

@@ -192,57 +192,6 @@ What would you like to do?
 
 ---
 
-## How Predictions Work
-
-### Scoring Factors
-
-| Factor       | Source               | Default Weight |
-|--------------|----------------------|----------------|
-| Recent Form  | Scored match history | 0.40           |
-| Performance  | Season stats         | 0.30           |
-| Sentiment    | News headline tone   | 0.15           |
-| Consistency  | Start frequency      | 0.15           |
-| Reputation   | eFootball OVR rating | 0.20           |
-
-All weights are auto-normalized to sum to 1.0.
-
-### Trend Detection
-
-The engine compares the current score against the player's 5 most recent predictions:
-
-| Trend         | Effect                  |
-|---------------|-------------------------|
-| Strong uptrend | Score boosted (easier to reach KEEP) |
-| Mild uptrend  | Slight boost            |
-| Stable        | Standard thresholds     |
-| Downtrend     | Score penalized (easier to reach FUSE) |
-
-### Recommendation Actions
-
-| Action     | Meaning                                    |
-|------------|--------------------------------------------|
-| **KEEP**   | Strong upgrade potential — save for later  |
-| **EVALUATE** | Uncertain — wait for more match data     |
-| **FUSE**   | Low potential — safe to use as material    |
-
----
-
-## Configuration
-
-Copy `.env.example` to `.env` and adjust:
-
-```ini
-SPORTSCORE_SRC=pitchpredictor-cli
-DATABASE_PATH=data/database.sqlite
-WEIGHT_RECENT_FORM=0.40
-WEIGHT_PERFORMANCE=0.30
-WEIGHT_SENTIMENT=0.15
-WEIGHT_CONSISTENCY=0.15
-WEIGHT_REPUTATION=0.20
-```
-
----
-
 ## Data Storage
 
 All data lives in `data/database.sqlite`. Tables:
@@ -254,3 +203,7 @@ All data lives in `data/database.sqlite`. Tables:
 - `predictions` — historical prediction scores (used for trend detection)
 - `sentiment` — cached news headline sentiment
 - `efootball_data` — cached eFootball OVR ratings from pesdb.net
+
+---
+
+See [SCORING.md](SCORING.md) for scoring formula, trend detection, recommendation thresholds, and configuration.
