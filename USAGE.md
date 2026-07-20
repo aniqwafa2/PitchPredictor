@@ -4,7 +4,40 @@ Gacha collection assistant for FUT / eFootball — predicts which players are wo
 
 ---
 
-## Commands
+## Gradio Web UI
+
+Launch the two-tab web interface:
+
+```bash
+python src/main.py --gradio
+```
+
+### Scout & Analyze Tab
+
+```
+[Player Name                    ]   ← full-width text input
+[Search]                           ← button below input
+Search status message              ← feedback area
+[Select a player ▼]                ← dropdown, appears after search
+[Analyze]                          ← visible after player selected
+Analysis complete / error message  ← status below analyze button
+┌───────────────┬──────────────────┐
+│ Player Info    │ Recommendation   │
+├───────────────┼──────────────────┤
+│ Scores         │ Trend            │
+└───────────────┴──────────────────┘
+[Save to Collection]               ← at the bottom, visible after analysis
+```
+
+Flow: enter name → click Search → select from dropdown → click Analyze → review results → Save to Collection.
+
+### My Collection Tab
+
+Shows your tracked players roster with sync controls. Select a row to view player details, predictions, and trends.
+
+---
+
+## CLI Commands
 
 ### `init`
 
@@ -157,15 +190,6 @@ What would you like to do?
   [q] Cancel
 ```
 
-### `schedule`
-
-Start a scheduled sync loop. Press Ctrl+C to stop.
-
-```bash
-python -m src.ui.app schedule           # default: daily at 06:00
-python -m src.ui.app schedule --hour 12 --minute 30
-```
-
 ---
 
 ## How Predictions Work
@@ -209,8 +233,6 @@ Copy `.env.example` to `.env` and adjust:
 
 ```ini
 SPORTSCORE_SRC=pitchpredictor-cli
-SYNC_HOUR=6
-SYNC_MINUTE=0
 DATABASE_PATH=data/database.sqlite
 WEIGHT_RECENT_FORM=0.40
 WEIGHT_PERFORMANCE=0.30

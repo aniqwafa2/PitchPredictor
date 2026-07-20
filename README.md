@@ -12,18 +12,31 @@ Combines **real-world match data** (SportScore), **eFootball OVR ratings** (pesd
 
 ## Features
 
+- **Gradio Web UI** — Two-tab interface: Scout & Analyze (search + analyze + save) and My Collection (roster + sync + details).
 - **Player Search & Auto-Discovery** — Fuzzy name matching across local DB, TheSportsDB, and Wikipedia.
 - **Real-World Match Data** — Form, performance, consistency, and sentiment sourced from SportScore.
 - **eFootball OVR Ratings** — Actual game ratings from pesdb.net as a baseline instead of guesswork.
 - **Hybrid Prediction Engine** — 5 weighted factors (form, performance, sentiment, consistency, reputation) auto-normalized to sum 1.0.
 - **Trend-Aware Recommendations** — Compares current score vs recent history to detect uptrends/downtrends.
 - **Guest Analysis** — Scout a player instantly without adding them to your collection.
-- **Scheduled Sync** — Automatic daily data refresh with configurable time.
 - **Rich CLI** — Color-coded output with structured sections (Real-World → eFootball → Prediction).
 
 ---
 
-## Quick Start
+## Quick Start (Gradio UI)
+
+```bash
+git clone https://github.com/<your-org>/PitchPredictor.git
+cd PitchPredictor
+pip install -r requirements.txt
+python src/main.py --gradio
+```
+
+Opens a two-tab web UI:
+- **Scout & Analyze** — search a player, select from results, click Analyze, then Save to Collection.
+- **My Collection** — view roster, sync player data, view predictions & recommendations.
+
+## Quick Start (CLI)
 
 ```bash
 git clone https://github.com/<your-org>/PitchPredictor.git
@@ -73,12 +86,6 @@ python -m src.ui.cli roster
 python -m src.ui.cli search "Ronaldo"
 ```
 
-### Scheduled daily sync
-
-```bash
-python -m src.ui.cli schedule --hour 6 --minute 0
-```
-
 See [USAGE.md](USAGE.md) for the full command reference.
 
 ---
@@ -105,6 +112,8 @@ guest-analyze "Kylian Mbappé"
 | Reputation    | 0.20           | eFootball OVR      |
 
 Weights are **auto-normalized** so they always sum to 1.0 regardless of configuration.
+
+See [SCORING.md](SCORING.md) for the complete scoring formula, sub-score calculations, trend detection, and recommendation thresholds.
 
 ### Output
 
@@ -146,8 +155,6 @@ All settings are in `.env`:
 
 ```ini
 SPORTSCORE_SRC=pitchpredictor-cli
-SYNC_HOUR=6
-SYNC_MINUTE=0
 WEIGHT_RECENT_FORM=0.40
 WEIGHT_PERFORMANCE=0.30
 WEIGHT_SENTIMENT=0.15
@@ -161,6 +168,7 @@ DATABASE_PATH=data/database.sqlite
 ## Tech Stack
 
 - **Python 3.10+** with strict type hints
+- **Gradio** — Web UI framework (Lit-based Shadow DOM components)
 - **Rich** — Terminal UI formatting
 - **Typer** — CLI framework
 - **HTTPS / httpx** — Async HTTP client
@@ -194,7 +202,7 @@ poetry run pytest
 
 ```
 src/
-├── main.py                    # Entry point
+├── main.py                    # Entry point (--gradio flag)
 ├── config.py                  # Environment config
 ├── core/
 │   ├── orchestrator.py        # Business logic orchestration
@@ -209,7 +217,6 @@ src/
 │   ├── wikipedia_client.py    # Name disambiguation
 │   ├── sportsdb_client.py     # Team/player metadata
 │   ├── news_scraper.py        # Sentiment analysis
-│   ├── scheduler.py           # Cron-like scheduling
 │   └── api_client.py          # Base HTTP client
 ├── recommendation/
 │   └── engine.py              # KEEP/EVALUATE/FUSE logic
@@ -219,6 +226,7 @@ src/
 │   └── connection.py          # DB connection pool
 ├── ui/
 │   ├── cli.py                 # CLI commands
+│   ├── gradio_app.py          # Gradio web UI (2 tabs)
 │   ├── app.py                 # Application state
 │   ├── output.py              # Output formatting
 │   ├── presenter.py           # Presentation layer

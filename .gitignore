@@ -81,6 +81,8 @@ desktop.ini
 
 # --- Agent / AI instructions (local dev only) ---
 AGENTS.md
+.agents/
+.opencode/
 
 # --- Misc ---
 .python-version
